@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit — turn data into a star map</title>
+<meta name="description" content="Orbit renders any dataset as an explorable constellation: categories become orbits, values become starlight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="bg-stars" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-name">Orbit</span>
+    </div>
+    <p class="brand-tag">every row is a star. every column, a sky.</p>
+  </header>
+
+  <p class="canvas-hint">scroll to zoom · drag to pan</p>
+
+  <main class="stage" aria-label="Constellation visualization">
+    <svg id="sky" viewBox="0 0 1000 1000" role="img" aria-label="Constellation of the current dataset"></svg>
+    <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+  </main>
+
+  <section class="control-deck" aria-label="Dataset controls">
+    <div class="deck-group">
+      <label class="deck-label" for="dataset-select">Dataset</label>
+      <select id="dataset-select" class="deck-select">
+        <option value="languages">Most-loved languages, 2026</option>
+        <option value="buildings">Tallest buildings on Earth</option>
+        <option value="orbitsSample">Solar system (literal orbits)</option>
+        <option value="custom" disabled id="custom-option">Your upload</option>
+      </select>
+    </div>
+
+    <div class="deck-group deck-row">
+      <button type="button" id="zoom-reset" class="deck-btn">Reset view</button>
+      <button type="button" id="export-png" class="deck-btn deck-btn-accent">Save as PNG</button>
+    </div>
+
+    <div class="deck-group">
+      <label class="deck-label" for="csv-upload">Drop in your own CSV</label>
+      <label for="csv-upload" class="upload-btn" id="upload-btn">
+        <span id="upload-btn-text">Choose file…</span>
+        <input type="file" id="csv-upload" accept=".csv" hidden>
+      </label>
+      <p class="deck-hint">Columns: <code>name, category, value</code></p>
+    </div>
+
+    <div class="deck-group">
+      <label class="deck-label" for="search-input">Find a star</label>
+      <input type="text" id="search-input" class="deck-input" placeholder="Search by name…" autocomplete="off">
+    </div>
+  </section>
+
+  <aside id="detail-panel" class="detail-panel" aria-live="polite">
+    <button id="detail-close" class="detail-close" aria-label="Close details">✕</button>
+    <p class="detail-eyebrow" id="detail-category">—</p>
+    <h2 class="detail-name" id="detail-name">Select a star</h2>
+    <p class="detail-value"><span id="detail-value-num">—</span><span class="detail-value-label">magnitude</span></p>
+    <div class="detail-bar-track"><div class="detail-bar-fill" id="detail-bar"></div></div>
+    <p class="detail-hint">Click any star in the sky, or search above.</p>
+  </aside>
+
+  <footer class="legend" id="legend" aria-label="Orbit legend"></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

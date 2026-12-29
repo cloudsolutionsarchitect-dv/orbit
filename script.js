@@ -1,7 +1,8 @@
-/* ============================================================
-   ORBIT — render any dataset as an explorable star map.
-   No dependencies. No build step. Just open index.html.
-   ============================================================ */
+/**
+ * Orbit
+ * Renders any dataset as an explorable star map.
+ * No dependencies and no build step. Open index.html to run.
+ */
 
 const DATASETS = {
   languages: {
